@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { users } from './schema';
+import { accounts } from './schema';
 
-describe('users schema', () => {
-  it('uses a primary ID and unique email identity', () => {
-    expect(users.id.name).toBe('id');
-    expect(users.email.name).toBe('email');
+describe('accounts schema', () => {
+  it('uses a first-class account ID and separate authentication identity', () => {
+    expect(accounts.id.name).toBe('id');
+    expect(accounts.authEmail.name).toBe('auth_email');
+    expect(accounts.googleSubject.name).toBe('google_subject');
   });
 });

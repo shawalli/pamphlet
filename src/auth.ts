@@ -1,7 +1,7 @@
 import NextAuth from 'next-auth';
 import Google from 'next-auth/providers/google';
 
-import { upsertUser } from '@/db/users';
+import { upsertAccount } from '@/db/accounts';
 import { isAllowedGoogleEmail } from '@/lib/allowed-email';
 import { logger } from '@/lib/logger';
 
@@ -19,18 +19,23 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     error: '/sign-in',
   },
   callbacks: {
-    async signIn({ user }) {
+    async signIn({ user, account }) {
       const email = user.email;
 
-      if (!isAllowedGoogleEmail(email) || !email) {
+      if (!isAllowedGoogleEmail(email) || !email || !account?.providerAccountId) {
         return '/unauthorized';
       }
 
       try {
-        await upsertUser({ email, name: user.name, image: user.image });
+        await upsertAccount({
+          googleSubject: account.providerAccountId,
+          authEmail: email,
+          displayName: user.name,
+          avatarUrl: user.image,
+        });
         return true;
       } catch (error) {
-        logger.error('Unable to provision signed-in user.', { error });
+        logger.error('Unable to provision signed-in account.', { error });
         return false;
       }
     },

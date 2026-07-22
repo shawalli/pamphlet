@@ -6,7 +6,7 @@ Pamphlet is a private, email-event web platform. It connects to user-authorized 
 
 **Deal Me In** is the first application module. It watches for configured brands and products, catalogs matching offers, and sends price-threshold alerts to Discord. Future applications may use the same Gmail event pipeline for different purposes without rebuilding mailbox connection, delivery, privacy, or source-retrieval infrastructure.
 
-The app runs on Next.js and Bun, deploys on Vercel, and uses Neon Postgres. It is initially private to `shawn.p.wallis@gmail.com`; future family users receive isolated private data.
+The app runs on Next.js and Bun, deploys on Vercel, and uses Neon Postgres. It is initially private to `shawn.p.wallis@gmail.com`; future family accounts receive isolated private data.
 
 ## Goals
 
@@ -37,11 +37,12 @@ The app runs on Next.js and Bun, deploys on Vercel, and uses Neon Postgres. It i
 - Google authentication authorizes access to Pamphlet only; it does not imply Gmail mailbox access.
 - The allowed app-login email is deployment configuration, not a source-code constant.
 
-### Future-user model
+### Future-account model
 
-- Each user owns a private, isolated record set.
-- User-owned tables use `user_id`; there is no tenant table or `tenant_id` in the MVP.
-- Future family users receive their own account, Gmail connections, application settings, derived records, and notifications.
+- Each account owns a private, isolated record set.
+- Account-owned tables use `account_id`; there is no tenant table or `tenant_id` in the MVP.
+- An account is a first-class record, separate from its Google authentication identity and future Gmail mailbox connections.
+- Future family accounts receive their own Gmail connections, application settings, derived records, and notifications.
 
 ## Platform requirements
 
@@ -49,12 +50,12 @@ The app runs on Next.js and Bun, deploys on Vercel, and uses Neon Postgres. It i
 
 - Use Auth.js with Google OAuth for app sign-in.
 - Reject authenticated Google identities that are not explicitly allowed.
-- Protect all application pages and user-owned operations.
-- Authorize every read and mutation against the current `user_id`.
+- Protect all application pages and account-owned operations.
+- Authorize every read and mutation against the current `account_id`.
 
 ### Gmail inbox and source infrastructure
 
-- A signed-in user can connect one or more Gmail inboxes from Settings.
+- A signed-in account can connect one or more Gmail inboxes from Settings.
 - Gmail connection is a separate OAuth flow using Gmail read-only scope and may authorize an account different from the Pamphlet login.
 - Encrypt Gmail refresh tokens at rest.
 - Use Gmail `watch` → Google Cloud Pub/Sub → authenticated Vercel webhook for new-message events.
@@ -85,7 +86,7 @@ The app runs on Next.js and Bun, deploys on Vercel, and uses Neon Postgres. It i
 - The core pipeline gives each enabled module a normalized, ephemeral email input and a scoped processing context.
 - Each module declares a stable application ID, handler version, enablement/configuration behavior, and its derived data model.
 - The core records module processing outcomes—source, application ID, handler version, processed time, status, and redacted error—without storing source content.
-- A module may create only user-owned derived records and source links. It may not persist raw email content.
+- A module may create only account-owned derived records and source links. It may not persist raw email content.
 - A module can be reprocessed from a source only by live Gmail retrieval; reprocessing must be idempotent.
 - The navigation exposes an **Applications** area with Deal Me In as the first enabled application and space for future modules.
 
@@ -106,7 +107,7 @@ Each rule has a name, enabled state, included brands/keywords, excluded brands/k
 
 ### Discord notifications
 
-- Support one encrypted Discord incoming-webhook destination per user.
+- Support one encrypted Discord incoming-webhook destination per account.
 - Alert when a matched offer price is less than or equal to the rule’s maximum price.
 - Include product/title, brand, observed price, threshold, received time, product URL where available, and Gmail source retrieval in the payload.
 - Persist idempotent alert state, attempts, sent time, and redacted failure information.
@@ -145,8 +146,8 @@ Sensitive credentials are encrypted before persistence. Pub/Sub validates Google
 
 | Entity | Purpose |
 | --- | --- |
-| `users` | App identity and ownership root. |
-| `mailbox_connections` | Connected Gmail mailbox, encrypted credentials, watch and sync status. |
+| `accounts` | First-class ownership root, separate from authentication identity and mailboxes. |
+| `mailbox_connections` | Connected Gmail mailbox, encrypted credentials, watch and sync status; owned by `account_id`. |
 | `email_routes` | Per-mailbox plus-address tag mapped to one application module. |
 | `email_sources` | Minimal Gmail retrieval locator, chosen route, and derived forwarding flag; no email content. |
 | `email_application_runs` | Source processing outcome per application and handler version. |
