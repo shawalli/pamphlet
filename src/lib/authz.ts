@@ -1,5 +1,5 @@
-import { auth } from '@/auth';
-import { findAccountByAuthEmail } from '@/db/accounts';
+import { auth } from '#/auth';
+import { findAccountByAuthEmail } from '#/db/accounts';
 
 export async function requireCurrentAccount() {
   const session = await auth();

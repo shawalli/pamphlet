@@ -1,9 +1,9 @@
 import NextAuth from 'next-auth';
 import Google from 'next-auth/providers/google';
 
-import { upsertAccount } from '@/db/accounts';
-import { isAllowedGoogleEmail } from '@/lib/allowed-email';
-import { logger } from '@/lib/logger';
+import { upsertAccount } from '#/db/accounts';
+import { isAllowedGoogleEmail } from '#/lib/allowed-email';
+import { logger } from '#/lib/logger';
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   trustHost: true,

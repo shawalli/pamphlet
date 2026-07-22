@@ -20,11 +20,10 @@ Complete these steps before checking the external Phase 0 tasks in `.spec/mvp-ta
 ## 2. Create the Vercel project
 
 1. Import this GitHub repository into Vercel and select the Bun/Next.js defaults.
-2. In **Project Settings → Git**, disable automatic deployments. GitHub Actions will migrate before it deploys.
-3. In **Project Settings → General**, copy the project ID; in team settings, copy the organization ID.
-4. Create a Vercel token with access to this project.
-5. In **Project Settings → Environment Variables**, add the values from `.env.example` for Preview and Production. Use separate `DATABASE_URL` values.
-6. Deploy Production once after the GitHub secrets below are configured; record the resulting production URL.
+2. Keep Vercel automatic Git deployments enabled.
+3. In **Project Settings → Build and Deployment**, set the Build Command to `bun run ci:build` so Drizzle migrations run before each Vercel build.
+4. In **Project Settings → Environment Variables**, add the values from `.env.example` for Preview and Production. Use separate `DATABASE_URL` values.
+5. Deploy Production once after the environment variables are configured; record the resulting production URL.
 
 ## 3. Create Google OAuth credentials
 
@@ -36,15 +35,7 @@ Complete these steps before checking the external Phase 0 tasks in `.spec/mvp-ta
 6. Add the stable Production URL plus `/api/auth/callback/google` before testing production login.
 7. Copy client ID and client secret into local `.env.local`, Vercel Preview, and Vercel Production environment variables.
 
-## 4. Configure GitHub Actions secrets
-
-1. In GitHub **Settings → Secrets and variables → Actions**, create `PREVIEW_DATABASE_URL` with the Neon preview URL.
-2. Create `PRODUCTION_DATABASE_URL` with the Neon production URL.
-3. Create `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID` from the Vercel setup.
-4. Push this branch and open a PR; verify the **Verify** workflow runs first.
-5. After the preview environment variables exist in Vercel, verify **Deploy Preview** migrates Preview before it deploys.
-
-## 5. Generate application secrets
+## 4. Generate application secrets
 
 1. Run `openssl rand -base64 32` twice.
 2. Use the first result as `AUTH_SECRET` and the second as `APP_ENCRYPTION_KEY`.
@@ -52,7 +43,7 @@ Complete these steps before checking the external Phase 0 tasks in `.spec/mvp-ta
 4. Add the three values to local `.env.local`, Vercel Preview, and Vercel Production.
 5. Set `ALLOWED_GOOGLE_EMAILS=shawn.p.wallis@gmail.com` in Preview and Production.
 
-## 6. Verify Phase 0 manually
+## 5. Verify Phase 0 manually
 
 1. Run `bun install`, copy `.env.example` to `.env.local`, add development values, and run `bun run db:migrate`.
 2. Start `bun run dev` and sign in as `shawn.p.wallis@gmail.com`.

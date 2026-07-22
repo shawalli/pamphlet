@@ -10,6 +10,7 @@ body { margin: 0; min-height: 100vh; }
 button, a { font: inherit; }
 button { border: 0; border-radius: 0.6rem; padding: 0.7rem 1rem; color: #101215; background: #d9ff62; cursor: pointer; font-weight: 700; }
 a { color: #d9ff62; }
+.button-link { display: inline-block; border-radius: 0.6rem; padding: 0.7rem 1rem; color: #101215; background: #d9ff62; font-weight: 700; text-decoration: none; }
 .shell { width: min(960px, calc(100% - 2rem)); margin: 0 auto; padding: 3rem 0; }
 .topbar { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
 h1, h2, p { margin-top: 0; }
@@ -21,6 +22,17 @@ nav a { color: #f3f4f6; text-decoration: none; }
 nav a[aria-current='page'] { color: #d9ff62; }
 .panel, .auth-card { background: #1a1e24; border: 1px solid #313943; border-radius: 1rem; padding: 1.5rem; margin-bottom: 1rem; }
 .secondary { background: transparent; border: 1px solid #657180; color: #f3f4f6; }
+.mailbox { border-top: 1px solid #313943; margin-top: 1.25rem; padding-top: 1.25rem; }
+.mailbox-heading, .route-form, .identity { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.mailbox-heading { justify-content: space-between; }
+.mailbox h3, .mailbox h4 { margin: 0 0 0.35rem; }
+.route-form { margin: 0.55rem 0; }
+input, select { min-height: 2.5rem; border: 1px solid #657180; border-radius: 0.5rem; background: #101215; color: #f3f4f6; padding: 0.45rem 0.6rem; }
+.check { display: flex; gap: 0.35rem; align-items: center; }
+.check input { min-height: auto; }
+.muted { color: #a9b3bf; font-size: 0.92rem; }
+.error { color: #ffaba3; }
+.identity { margin: 0.5rem 0; }
 .auth-page { display: grid; min-height: 100vh; place-items: center; padding: 1rem; }
 .auth-card { width: min(460px, 100%); }
 .auth-card h1 { max-width: none; }
