@@ -1,10 +1,10 @@
-# Deal Me In — MVP implementation tasks
+# Pamphlet — MVP implementation tasks
 
 ## Release protocol for every PR
 
 - [ ] Keep the change independently useful and backward-compatible with deployed production.
 - [ ] Add or update Drizzle migrations; never alter an applied migration.
-- [ ] Run Bun test, typecheck, lint, and production build locally.
+- [x] Run Bun test, typecheck, lint, and production build locally.
 - [ ] Run the phase-specific local acceptance checks with the development Neon database.
 - [ ] Open one PR for the phase only.
 - [ ] Migrate Preview and deploy the PR to its Vercel preview URL.
@@ -15,27 +15,27 @@
 
 ## Phase 0 — Foundation and application shell
 
-**Outcome:** a private, deployed Deal Me In shell ready to host multiple first-party applications.
+**Outcome:** a private, deployed Pamphlet shell ready to host multiple first-party applications.
 
-- [ ] Initialize Next.js App Router with TypeScript and Bun.
-- [ ] Add scripts for development, test, lint, typecheck, build, Drizzle generation, and migrations.
+- [x] Initialize Next.js App Router with TypeScript and Bun.
+- [x] Add scripts for development, test, lint, typecheck, build, Drizzle generation, and migrations.
 - [ ] Create/link Vercel project and isolated Neon development, preview, and production databases.
-- [ ] Add Drizzle configuration, base migration, and typed database client.
+- [x] Add Drizzle configuration, base migration, and typed database client.
 - [ ] Configure secrets: database URL, Auth.js secret, Google OAuth credentials, encryption key, cron secret, and application URL.
 - [ ] Disable automatic Vercel Git deployment.
-- [ ] Create GitHub Actions workflows that migrate Preview/Production before Vercel deployment.
-- [ ] Add Auth.js Google login using profile/email scopes.
-- [ ] Add `users` and upsert on sign-in; configure Production allowlist with `shawn.p.wallis@gmail.com`.
-- [ ] Reject non-allowlisted identities and protect authenticated routes.
-- [ ] Add app layout with Dashboard, Applications, and Settings navigation.
-- [ ] Add reusable server-side ownership checks requiring `user_id`.
-- [ ] Add error boundaries, secure headers, CSRF-safe mutations, and redacted server logs.
+- [x] Create GitHub Actions workflows that migrate Preview/Production before Vercel deployment.
+- [x] Add Auth.js Google login using profile/email scopes.
+- [x] Add `users` and upsert on sign-in; configure Production allowlist with `shawn.p.wallis@gmail.com`.
+- [x] Reject non-allowlisted identities and protect authenticated routes.
+- [x] Add app layout with Dashboard, Applications, and Settings navigation.
+- [x] Add reusable server-side ownership checks requiring `user_id`.
+- [x] Add error boundaries, secure headers, CSRF-safe mutations, and redacted server logs.
 - [ ] Local: test allowed sign-in, denied sign-in, repeat sign-in, and protected routes.
 - [ ] Preview/Production: register callback URLs and verify sign-in/sign-out.
 
 ## Phase 1 — Generic Gmail event platform
 
-**Outcome:** one connected inbox can route plus-addressed messages to first-party applications, produce minimal source records, and safely invoke handlers, without any Deal Alerts behavior yet.
+**Outcome:** one connected inbox can route plus-addressed messages to first-party applications, produce minimal source records, and safely invoke handlers, without any Deal Me In behavior yet.
 
 - [ ] Add `mailbox_connections` with `user_id`, Gmail address, encrypted refresh token, watch history ID/expiry, sync state, and error state.
 - [ ] Add credential encryption/decryption with a dedicated application encryption key.
@@ -63,17 +63,17 @@
 - [ ] Preview: register Gmail callback, point Pub/Sub to Preview, and validate inbox event processing within minutes.
 - [ ] Production: connect the real monitored inbox and run a harmless source-indexing test.
 
-## Phase 2 — Deal Alerts application: watch configuration and catalog
+## Phase 2 — Deal Me In application: watch configuration and catalog
 
-**Outcome:** the first application module catalogues matching offers from generic email events. No Discord delivery yet.
+**Outcome:** the Deal Me In application module catalogues matching offers from generic email events. No Discord delivery yet.
 
-- [ ] Register Deal Alerts as an internal `EmailApplication` with stable ID and handler version.
-- [ ] Configure the `deals` route for a connected mailbox; verify messages addressed to `<mailbox>+deals@gmail.com` reach Deal Alerts only.
+- [ ] Register Deal Me In as an internal `EmailApplication` with stable ID and handler version.
+- [ ] Configure the `deals` route for a connected mailbox; verify messages addressed to `<mailbox>+deals@gmail.com` reach Deal Me In only.
 - [ ] Add `watch_rules` with `user_id`, name, enabled state, include/exclude arrays, maximum price, currency, and timestamps.
 - [ ] Add normalized validation for blank values, empty enabled rules, and invalid/non-positive prices.
-- [ ] Build Applications landing page showing Deal Alerts as enabled and its processing health.
+- [ ] Build Applications landing page showing Deal Me In as enabled and its processing health.
 - [ ] Build Watch List CRUD with include/exclude chips, price/currency controls, enabled state, delete confirmation, and non-persistent text preview.
-- [ ] Implement safe in-memory message decode/sanitization for the Deal Alerts handler.
+- [ ] Implement safe in-memory message decode/sanitization for the Deal Me In handler.
 - [ ] Extract candidate brands, product labels, prices, currencies, discounts, qualifiers, and links.
 - [ ] Match sender/content/link signals against enabled rules; apply exclusions first.
 - [ ] Add `deal_offers` with `user_id`, source ID, rule ID, derived brand/product data, price, currency, qualifier/confidence, product URL, and idempotency key.
@@ -84,9 +84,9 @@
 - [ ] Preview: send representative newsletters and verify offer catalog/filter/source behavior.
 - [ ] Production: process controlled messages and verify catalog accuracy before notifications.
 
-## Phase 3 — Deal Alerts application: Discord notifications
+## Phase 3 — Deal Me In application: Discord notifications
 
-**Outcome:** qualifying Deal Alerts offers notify Discord exactly once.
+**Outcome:** qualifying Deal Me In offers notify Discord exactly once.
 
 - [ ] Add `discord_destinations` with `user_id`, encrypted webhook URL, enabled state, validation state, and timestamps.
 - [ ] Add `alerts` with `user_id`, offer ID, idempotency key, delivery state, attempt count, sent time, and redacted error metadata.
@@ -135,7 +135,7 @@
 ## Final MVP verification
 
 - [ ] Every phase was merged as one PR after local, Vercel Preview, and Vercel Production validation.
-- [ ] Gmail connection, plus-address routing, forwarding-provenance detection, and event dispatch are generic platform capabilities, not Deal Alerts-specific code.
-- [ ] Deal Alerts and Newsletter Management are independently versioned application modules using the same pipeline.
+- [ ] Gmail connection, plus-address routing, forwarding-provenance detection, and event dispatch are generic platform capabilities, not Deal Me In-specific code.
+- [ ] Deal Me In and Newsletter Management are independently versioned application modules using the same pipeline.
 - [ ] All persisted records are `user_id` owned; no production record contains email body, HTML, subject, excerpt, or attachments.
 - [ ] Gmail source retrieval, watch renewal, mailbox errors, application-run failures, Discord failures, and unsubscribe outcomes are visible in the app.

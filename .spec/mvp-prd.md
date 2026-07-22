@@ -1,10 +1,10 @@
-# Deal Me In — MVP Product Requirements Document
+# Pamphlet — MVP Product Requirements Document
 
 ## Product summary
 
-Deal Me In is a private, email-event web platform. It connects to user-authorized Gmail inboxes, receives new email events, processes their content in memory, and routes each message through built-in application modules. Gmail plus-addresses provide a simple routing layer: for example, mail sent to `name+deals@gmail.com` is routed to Deal Alerts and mail sent to `name+newsletter@gmail.com` is routed to Newsletter Management.
+Pamphlet is a private, email-event web platform. It connects to user-authorized Gmail inboxes, receives new email events, processes their content in memory, and routes each message through built-in application modules. Gmail plus-addresses provide a simple routing layer: for example, mail sent to `name+deals@gmail.com` is routed to Deal Me In and mail sent to `name+newsletter@gmail.com` is routed to Newsletter Management.
 
-**Deal Alerts** is the first application module. It watches for configured brands and products, catalogs matching offers, and sends price-threshold alerts to Discord. Future applications may use the same Gmail event pipeline for different purposes without rebuilding mailbox connection, delivery, privacy, or source-retrieval infrastructure.
+**Deal Me In** is the first application module. It watches for configured brands and products, catalogs matching offers, and sends price-threshold alerts to Discord. Future applications may use the same Gmail event pipeline for different purposes without rebuilding mailbox connection, delivery, privacy, or source-retrieval infrastructure.
 
 The app runs on Next.js and Bun, deploys on Vercel, and uses Neon Postgres. It is initially private to `shawn.p.wallis@gmail.com`; future family users receive isolated private data.
 
@@ -33,8 +33,8 @@ The app runs on Next.js and Bun, deploys on Vercel, and uses Neon Postgres. It i
 
 ### Initial access
 
-- The sole authorized Deal Me In login is `shawn.p.wallis@gmail.com`.
-- Google authentication authorizes access to Deal Me In only; it does not imply Gmail mailbox access.
+- The sole authorized Pamphlet login is `shawn.p.wallis@gmail.com`.
+- Google authentication authorizes access to Pamphlet only; it does not imply Gmail mailbox access.
 - The allowed app-login email is deployment configuration, not a source-code constant.
 
 ### Future-user model
@@ -55,7 +55,7 @@ The app runs on Next.js and Bun, deploys on Vercel, and uses Neon Postgres. It i
 ### Gmail inbox and source infrastructure
 
 - A signed-in user can connect one or more Gmail inboxes from Settings.
-- Gmail connection is a separate OAuth flow using Gmail read-only scope and may authorize an account different from the Deal Me In login.
+- Gmail connection is a separate OAuth flow using Gmail read-only scope and may authorize an account different from the Pamphlet login.
 - Encrypt Gmail refresh tokens at rest.
 - Use Gmail `watch` → Google Cloud Pub/Sub → authenticated Vercel webhook for new-message events.
 - Use Gmail History API to fetch added messages, deduplicate retried events, and perform bounded recovery when history expires.
@@ -72,7 +72,7 @@ The app runs on Next.js and Bun, deploys on Vercel, and uses Neon Postgres. It i
 
 ### Address-tag routing and forwarding provenance
 
-- A connected Gmail inbox can have named routes that map a plus-address tag to one application module. Example: `name+deals@gmail.com` maps tag `deals` to Deal Alerts.
+- A connected Gmail inbox can have named routes that map a plus-address tag to one application module. Example: `name+deals@gmail.com` maps tag `deals` to Deal Me In.
 - Routing examines recipient/delivery headers in memory, including Gmail delivery aliases, and normalizes the tag case-insensitively.
 - A source with a configured tag is dispatched only to its mapped application. A source without a matching tag is held as unrouted; it is not implicitly sent to every application.
 - The user can create, rename, enable, disable, and delete routes in Settings. Tags are unique per connected mailbox.
@@ -87,9 +87,9 @@ The app runs on Next.js and Bun, deploys on Vercel, and uses Neon Postgres. It i
 - The core records module processing outcomes—source, application ID, handler version, processed time, status, and redacted error—without storing source content.
 - A module may create only user-owned derived records and source links. It may not persist raw email content.
 - A module can be reprocessed from a source only by live Gmail retrieval; reprocessing must be idempotent.
-- The navigation exposes an **Applications** area with Deal Alerts as the first enabled application and space for future modules.
+- The navigation exposes an **Applications** area with Deal Me In as the first enabled application and space for future modules.
 
-## Deal Alerts application requirements
+## Deal Me In application requirements
 
 ### Watch rules
 
@@ -112,9 +112,9 @@ Each rule has a name, enabled state, included brands/keywords, excluded brands/k
 - Persist idempotent alert state, attempts, sent time, and redacted failure information.
 - Retry transient Discord failures once.
 
-### Deal Alerts UI
+### Deal Me In UI
 
-- **Applications:** launch Deal Alerts and show its connection/processing health.
+- **Applications:** launch Deal Me In and show its connection/processing health.
 - **Watch List:** create, edit, enable, disable, delete, and locally preview rules without persisting pasted preview text.
 - **Deal History:** filter offers by rule, brand, price, date, and alert status; expose source retrieval.
 - **Settings:** configure/test/remove Discord webhook and manage Gmail connections.
@@ -150,9 +150,9 @@ Sensitive credentials are encrypted before persistence. Pub/Sub validates Google
 | `email_routes` | Per-mailbox plus-address tag mapped to one application module. |
 | `email_sources` | Minimal Gmail retrieval locator, chosen route, and derived forwarding flag; no email content. |
 | `email_application_runs` | Source processing outcome per application and handler version. |
-| `watch_rules` | Deal Alerts matching criteria and price thresholds. |
-| `deal_offers` | Derived Deal Alerts product/price candidates. |
-| `discord_destinations` | Encrypted Deal Alerts Discord webhook configuration. |
+| `watch_rules` | Deal Me In matching criteria and price thresholds. |
+| `deal_offers` | Derived Deal Me In product/price candidates. |
+| `discord_destinations` | Encrypted Deal Me In Discord webhook configuration. |
 | `alerts` | Idempotent Discord delivery record for a qualifying offer. |
 | `newsletter_sources` | Derived Newsletter Management sender identity and unsubscribe capability. |
 | `unsubscribe_actions` | Confirmed unsubscribe request audit record. |
@@ -175,5 +175,5 @@ Sensitive credentials are encrypted before persistence. Pub/Sub validates Google
 - Gmail source retrieval works through a deep link or copyable Gmail search query.
 - Duplicate Gmail/Pub/Sub events do not duplicate source records, application runs, offers, or Discord alerts.
 - One-click unsubscribe cannot execute without explicit per-action confirmation.
-- `+deals` and `+newsletter` messages route only to their configured applications, and forwarded messages show the configured forwarding source in Deal Alerts notifications.
+- `+deals` and `+newsletter` messages route only to their configured applications, and forwarded messages show the configured forwarding source in Deal Me In notifications.
 - Adding a future first-party application requires a module and derived schema only; it reuses Gmail connection, event dispatch, source retrieval, and privacy controls.
