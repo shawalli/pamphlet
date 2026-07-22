@@ -19,10 +19,10 @@
 
 - [x] Initialize Next.js App Router with TypeScript and Bun.
 - [x] Add scripts for development, test, lint, typecheck, build, Drizzle generation, and migrations.
-- [ ] Create/link Vercel project and isolated Neon development, preview, and production databases.
+- [x] Create/link Vercel project and isolated Neon development, preview, and production databases.
 - [x] Add Drizzle configuration, base migration, and typed database client.
-- [ ] Configure secrets: database URL, Auth.js secret, Google OAuth credentials, encryption key, cron secret, and application URL.
-- [ ] Disable automatic Vercel Git deployment.
+- [x] Configure secrets: database URL, Auth.js secret, Google OAuth credentials, encryption key, cron secret, and application URL.
+- [x] Configure automatic Vercel Git deployment.
 - [x] Create GitHub Actions workflows that migrate Preview/Production before Vercel deployment.
 - [x] Add Auth.js Google login using profile/email scopes.
 - [x] Add first-class `accounts` and upsert on sign-in; configure Production allowlist with `shawn.p.wallis@gmail.com`.
@@ -30,8 +30,8 @@
 - [x] Add app layout with Dashboard, Applications, and Settings navigation.
 - [x] Add reusable server-side ownership checks requiring `account_id`.
 - [x] Add error boundaries, secure headers, CSRF-safe mutations, and redacted server logs.
-- [ ] Local: test allowed sign-in, denied sign-in, repeat sign-in, and protected routes.
-- [ ] Preview/Production: register callback URLs and verify sign-in/sign-out.
+- [x] Local: test allowed sign-in, denied sign-in, repeat sign-in, and protected routes.
+- [x] Preview/Production: register callback URLs and verify sign-in/sign-out.
 
 ## Phase 1 — Generic Gmail event platform
 
