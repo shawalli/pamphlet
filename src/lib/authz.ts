@@ -1,7 +1,7 @@
 import { auth } from '@/auth';
-import { findUserByEmail } from '@/db/users';
+import { findAccountByAuthEmail } from '@/db/accounts';
 
-export async function requireCurrentUser() {
+export async function requireCurrentAccount() {
   const session = await auth();
   const email = session?.user?.email;
 
@@ -9,17 +9,17 @@ export async function requireCurrentUser() {
     throw new Error('Authentication is required.');
   }
 
-  const user = await findUserByEmail(email);
+  const account = await findAccountByAuthEmail(email);
 
-  if (!user) {
-    throw new Error('Authenticated user has not been provisioned.');
+  if (!account) {
+    throw new Error('Authenticated account has not been provisioned.');
   }
 
-  return user;
+  return account;
 }
 
-export function assertOwnedByCurrentUser(recordUserId: string, currentUserId: string) {
-  if (recordUserId !== currentUserId) {
+export function assertOwnedByCurrentAccount(recordAccountId: string, currentAccountId: string) {
+  if (recordAccountId !== currentAccountId) {
     throw new Error('You are not authorized to access this record.');
   }
 }
