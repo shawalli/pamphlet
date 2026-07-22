@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { isAllowedGoogleEmail } from './allowed-email';
+import { isAllowedGoogleEmail } from '#/lib/allowed-email';
 
 const originalAllowedEmails = process.env.ALLOWED_GOOGLE_EMAILS;
 

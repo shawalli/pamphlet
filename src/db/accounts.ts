@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
 
-import { getDb } from './client';
-import { accounts } from './schema';
+import { getDb } from '#/db/client';
+import { accounts } from '#/db/schema';
 
 export async function upsertAccount(input: {
   googleSubject: string;

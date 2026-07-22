@@ -19,44 +19,44 @@
 
 - [x] Initialize Next.js App Router with TypeScript and Bun.
 - [x] Add scripts for development, test, lint, typecheck, build, Drizzle generation, and migrations.
-- [ ] Create/link Vercel project and isolated Neon development, preview, and production databases.
+- [x] Create/link Vercel project and isolated Neon development, preview, and production databases.
 - [x] Add Drizzle configuration, base migration, and typed database client.
-- [ ] Configure secrets: database URL, Auth.js secret, Google OAuth credentials, encryption key, cron secret, and application URL.
-- [ ] Disable automatic Vercel Git deployment.
-- [x] Create GitHub Actions workflows that migrate Preview/Production before Vercel deployment.
+- [x] Configure secrets: database URL, Auth.js secret, Google OAuth credentials, encryption key, cron secret, and application URL.
+- [x] Configure automatic Vercel Git deployment.
+- [x] Configure Vercel to run `ci:build` and migrate the target database before each deployment build.
 - [x] Add Auth.js Google login using profile/email scopes.
 - [x] Add first-class `accounts` and upsert on sign-in; configure Production allowlist with `shawn.p.wallis@gmail.com`.
 - [x] Reject non-allowlisted identities and protect authenticated routes.
 - [x] Add app layout with Dashboard, Applications, and Settings navigation.
 - [x] Add reusable server-side ownership checks requiring `account_id`.
 - [x] Add error boundaries, secure headers, CSRF-safe mutations, and redacted server logs.
-- [ ] Local: test allowed sign-in, denied sign-in, repeat sign-in, and protected routes.
-- [ ] Preview/Production: register callback URLs and verify sign-in/sign-out.
+- [x] Local: test allowed sign-in, denied sign-in, repeat sign-in, and protected routes.
+- [x] Preview/Production: register callback URLs and verify sign-in/sign-out.
 
 ## Phase 1 — Generic Gmail event platform
 
 **Outcome:** one connected inbox can route plus-addressed messages to first-party applications, produce minimal source records, and safely invoke handlers, without any Deal Me In behavior yet.
 
-- [ ] Add `mailbox_connections` with `account_id`, Gmail address, encrypted refresh token, watch history ID/expiry, sync state, and error state.
-- [ ] Add credential encryption/decryption with a dedicated application encryption key.
-- [ ] Add separate Gmail read-only OAuth connect/callback flow; allow a mailbox account distinct from the app-login account.
-- [ ] Build Gmail Settings UI: connect, health, last sync/error, disconnect, and credential deletion.
+- [x] Add `mailbox_connections` with `account_id`, Gmail address, encrypted refresh token, watch history ID/expiry, sync state, and error state.
+- [x] Add credential encryption/decryption with a dedicated application encryption key.
+- [x] Add separate Gmail read-only OAuth connect/callback flow; allow a mailbox account distinct from the app-login account.
+- [x] Build Gmail Settings UI: connect, health, last sync/error, disconnect, and credential deletion.
 - [ ] Configure Gmail API, Pub/Sub topic/subscription, Gmail publisher permission, and OIDC-authenticated push delivery.
-- [ ] Add Pub/Sub webhook validation, payload decode, Gmail History API reading, retry-safe deduplication, and expired-history recovery.
-- [ ] Add `email_routes` with mailbox connection ID, normalized plus-address tag, application ID, enabled state, and timestamps.
-- [ ] Build Settings UI to create, rename, enable/disable, and delete routes; require tags to be unique per mailbox.
-- [ ] Resolve delivery address/tag from Gmail recipient and delivery headers in memory; normalize tag case-insensitively.
-- [ ] Route a tagged message only to its mapped application; record unrouted messages without dispatching them to every application.
-- [ ] Add configured forwarding identity support; initialize the initial user’s forwarding identity as `shawn.p.wallis@gmail.com`.
-- [ ] Detect forwarding provenance from Gmail forwarding headers in memory and reduce it to a derived source label/flag.
-- [ ] Add `email_sources` containing only mailbox ID, Gmail IDs, RFC `Message-ID`, received time, Gmail search query, selected route ID, and derived forwarding label/flag.
-- [ ] Enforce no persistence of MIME, HTML, body, subject, excerpt, attachment, or full address payload.
-- [ ] Define internal `EmailApplication` module contract: stable ID, handler version, enabled/config lookup, in-memory message handler, and derived-result writer.
-- [ ] Add `email_application_runs` with source ID, application ID, handler version, status, processed time, and redacted error.
-- [ ] Build generic dispatcher that gives each enabled module one normalized ephemeral message input and an account-scoped context.
-- [ ] Make dispatch/reprocessing idempotent; live-fetch Gmail source when reprocessing is needed.
-- [ ] Add Open-in-Gmail convenience link and copyable `rfc822msgid:` fallback.
-- [ ] Add daily Vercel cron to renew Gmail watches and update mailbox health.
+- [x] Add Pub/Sub webhook validation, payload decode, Gmail History API reading, retry-safe deduplication, and expired-history recovery.
+- [x] Add `email_routes` with mailbox connection ID, normalized plus-address tag, application ID, enabled state, and timestamps.
+- [x] Build Settings UI to create, rename, enable/disable, and delete routes; require tags to be unique per mailbox.
+- [x] Resolve delivery address/tag from Gmail recipient and delivery headers in memory; normalize tag case-insensitively.
+- [x] Route a tagged message only to its mapped application; record unrouted messages without dispatching them to every application.
+- [x] Add configured forwarding identity support; initialize the initial user’s forwarding identity as `shawn.p.wallis@gmail.com`.
+- [x] Detect forwarding provenance from Gmail forwarding headers in memory and reduce it to a derived source label/flag.
+- [x] Add `email_sources` containing only mailbox ID, Gmail IDs, RFC `Message-ID`, received time, Gmail search query, selected route ID, and derived forwarding label/flag.
+- [x] Enforce no persistence of MIME, HTML, body, subject, excerpt, attachment, or full address payload.
+- [x] Define internal `EmailApplication` module contract: stable ID, handler version, enabled/config lookup, in-memory message handler, and derived-result writer.
+- [x] Add `email_application_runs` with source ID, application ID, handler version, status, processed time, and redacted error.
+- [x] Build generic dispatcher that gives each enabled module one normalized ephemeral message input and an account-scoped context.
+- [x] Make dispatch/reprocessing idempotent; live-fetch Gmail source when reprocessing is needed.
+- [x] Add Open-in-Gmail convenience link and copyable `rfc822msgid:` fallback.
+- [x] Add daily Vercel cron to renew Gmail watches and update mailbox health.
 - [ ] Local: connect a distinct test inbox, process `+deals`, `+newsletter`, and untagged test emails, replay them, and verify expected routing plus idempotent source/application-run records.
 - [ ] Local: process a test email forwarded from `shawn.p.wallis@gmail.com` and verify only the derived forwarding label is retained.
 - [ ] Local: inspect persistence and confirm no email content is retained.

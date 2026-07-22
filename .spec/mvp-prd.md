@@ -161,7 +161,7 @@ Sensitive credentials are encrypted before persistence. Pub/Sub validates Google
 ## Deployment and environments
 
 - Development, Preview, and Production use separate Neon databases/branches.
-- Vercel automatic Git deployments are disabled; GitHub Actions migrates the target database before deploying Preview or Production.
+- Vercel automatic Git deployments use the configured `ci:build` command to migrate the target database before each Preview or Production build.
 - Each PR deploys to its Vercel-provided preview URL.
 - Google OAuth callback URLs and Pub/Sub push endpoints must be updated to the exact preview URL before full email integration testing.
 - Production uses the stable Vercel production URL for OAuth and Pub/Sub.
