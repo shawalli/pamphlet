@@ -2,6 +2,7 @@ import { decryptSecret } from '#/lib/crypto';
 
 const GMAIL_API = 'https://gmail.googleapis.com/gmail/v1/users/me';
 const GOOGLE_TOKEN = 'https://oauth2.googleapis.com/token';
+const GMAIL_REQUEST_TIMEOUT_MS = 20_000;
 
 export type GmailHeader = { name?: string | null; value?: string | null };
 export type GmailMessage = {
@@ -44,6 +45,7 @@ export async function exchangeGmailCode(code: string) {
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ code, client_id: clientId, client_secret: clientSecret, redirect_uri: gmailRedirectUri(), grant_type: 'authorization_code' }),
     cache: 'no-store',
+    signal: AbortSignal.timeout(GMAIL_REQUEST_TIMEOUT_MS),
   });
   if (!response.ok) throw new Error('Gmail authorization code exchange failed.');
   const payload = await response.json() as { refresh_token?: string };
@@ -58,6 +60,7 @@ export async function gmailAccessToken(encryptedRefreshToken: string) {
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ refresh_token: decryptSecret(encryptedRefreshToken), client_id: clientId, client_secret: clientSecret, grant_type: 'refresh_token' }),
     cache: 'no-store',
+    signal: AbortSignal.timeout(GMAIL_REQUEST_TIMEOUT_MS),
   });
   if (!response.ok) throw new Error('Gmail credential refresh failed. Reconnect the mailbox.');
   const payload = await response.json() as { access_token?: string };
@@ -70,6 +73,7 @@ async function gmailFetch<T>(accessToken: string, path: string, init?: RequestIn
     ...init,
     headers: { authorization: `Bearer ${accessToken}`, ...(init?.headers ?? {}) },
     cache: 'no-store',
+    signal: init?.signal ?? AbortSignal.timeout(GMAIL_REQUEST_TIMEOUT_MS),
   });
   if (!response.ok) {
     const error = new Error(`Gmail API request failed (${response.status}).`);
@@ -92,12 +96,12 @@ export async function startGmailWatch(accessToken: string) {
 }
 
 export async function listGmailHistory(accessToken: string, startHistoryId: string) {
-  const query = new URLSearchParams({ startHistoryId, historyTypes: 'messageAdded', maxResults: '100' });
+  const query = new URLSearchParams({ startHistoryId, historyTypes: 'messageAdded', maxResults: '50' });
   return gmailFetch<{ history?: Array<{ messagesAdded?: Array<{ message?: { id?: string } }> }>; historyId?: string }>(accessToken, `/history?${query}`);
 }
 
 export async function listRecentGmailMessages(accessToken: string) {
-  return gmailFetch<{ messages?: Array<{ id?: string }> }>(accessToken, '/messages?maxResults=100&q=newer_than%3A7d');
+  return gmailFetch<{ messages?: Array<{ id?: string }> }>(accessToken, '/messages?maxResults=50&q=newer_than%3A7d');
 }
 
 export async function getGmailMessageMetadata(accessToken: string, messageId: string) {
