@@ -40,6 +40,13 @@ function redactedError(error: unknown) {
   return error instanceof Error ? error.message.replace(/[A-Za-z0-9_-]{24,}/g, '[redacted]') : 'Unexpected processing error.';
 }
 
+async function processMessageBatch(mailbox: MailboxConnection, accessToken: string, messageIds: string[]) {
+  const concurrency = 5;
+  for (let start = 0; start < messageIds.length; start += concurrency) {
+    await Promise.all(messageIds.slice(start, start + concurrency).map(id => processGmailMessage(mailbox, accessToken, id)));
+  }
+}
+
 export async function processGmailMessage(mailbox: MailboxConnection, accessToken: string, gmailMessageId: string) {
   const message = await getGmailMessageMetadata(accessToken, gmailMessageId);
   if (!message.id) return;
@@ -85,7 +92,7 @@ export async function processMailboxHistory(mailbox: MailboxConnection, incoming
   try {
     const history = startHistoryId ? await listGmailHistory(accessToken, startHistoryId) : null;
     const ids = history?.history?.flatMap(item => item.messagesAdded?.flatMap(added => added.message?.id ? [added.message.id] : []) ?? []) ?? [];
-    for (const id of new Set(ids)) await processGmailMessage(mailbox, accessToken, id);
+    await processMessageBatch(mailbox, accessToken, [...new Set(ids)]);
     const profile = await gmailProfile(accessToken);
     await updateMailboxHealth(mailbox.id, { watchHistoryId: incomingHistoryId ?? history?.historyId ?? profile.historyId ?? mailbox.watchHistoryId, syncState: 'healthy', lastSyncAt: new Date(), lastError: null });
   } catch (error) {
@@ -96,7 +103,7 @@ export async function processMailboxHistory(mailbox: MailboxConnection, incoming
     }
     // Gmail only retains History for a limited window. Recover a bounded set, then reset the cursor.
     const recent = await listRecentGmailMessages(accessToken);
-    for (const item of recent.messages ?? []) if (item.id) await processGmailMessage(mailbox, accessToken, item.id);
+    await processMessageBatch(mailbox, accessToken, (recent.messages ?? []).flatMap(item => item.id ? [item.id] : []));
     const profile = await gmailProfile(accessToken);
     await updateMailboxHealth(mailbox.id, { watchHistoryId: profile.historyId ?? incomingHistoryId ?? null, syncState: 'recovered', lastSyncAt: new Date(), lastError: null });
   }
