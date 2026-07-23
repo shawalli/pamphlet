@@ -49,7 +49,9 @@ export async function processGmailMessage(mailbox: MailboxConnection, accessToke
   const routes = await listRoutes(mailbox.id);
   const route = tag ? routes.find(item => item.enabled && item.tag === tag.toLowerCase()) : undefined;
   const identities = await listForwardingIdentities(mailbox.accountId);
-  const forwardingHeaders = ['x-forwarded-for', 'x-forwarded-to', 'resent-from'].flatMap(name => headers.get(name) ?? []).join('\n').toLowerCase();
+  // A Gmail UI forward is a new message from the forwarding account, while automatic
+  // forwards commonly carry X-Forwarded-* headers. Both are reduced to one label.
+  const forwardingHeaders = ['from', 'sender', 'x-forwarded-for', 'x-forwarded-to', 'resent-from'].flatMap(name => headers.get(name) ?? []).join('\n').toLowerCase();
   const forwardedFrom = identities.find(identity => forwardingHeaders.includes(identity.email.toLowerCase()))?.email ?? null;
   const rfcMessageId = messageId(headers);
   const source = await createEmailSource({
