@@ -101,7 +101,7 @@ export async function listRecentGmailMessages(accessToken: string) {
 }
 
 export async function getGmailMessageMetadata(accessToken: string, messageId: string) {
-  const headers = ['Delivered-To', 'To', 'Cc', 'X-Original-To', 'Message-ID', 'Date', 'X-Forwarded-For', 'X-Forwarded-To', 'Resent-From'];
+  const headers = ['Delivered-To', 'To', 'Cc', 'X-Original-To', 'Message-ID', 'Date', 'From', 'Sender', 'X-Forwarded-For', 'X-Forwarded-To', 'Resent-From'];
   const query = new URLSearchParams({ format: 'metadata' });
   for (const header of headers) query.append('metadataHeaders', header);
   return gmailFetch<GmailMessage>(accessToken, `/messages/${encodeURIComponent(messageId)}?${query}`);
