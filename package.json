@@ -6,10 +6,10 @@
     "#/*": "./src/*"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "bun --bun next dev",
+    "build": "bun --bun next build",
     "ci:build": "bun run db:migrate && bun run build",
-    "start": "next start",
+    "start": "bun --bun next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
