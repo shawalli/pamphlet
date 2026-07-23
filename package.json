@@ -11,6 +11,7 @@
     "ci:build": "bun run db:migrate && bun run build",
     "start": "bun --bun next start",
     "lint": "eslint .",
+    "lint:design": "design.md lint DESIGN.md",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -31,10 +32,11 @@
     "zod": "^3.24.0"
   },
   "devDependencies": {
+    "@google/design.md": "0.3.0",
     "@types/node": "^22.0.0",
+    "@types/pg": "^8.10.9",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@types/pg": "^8.10.9",
     "drizzle-kit": "^0.31.0",
     "eslint": "^9.0.0",
     "eslint-config-next": "^16.0.0",
